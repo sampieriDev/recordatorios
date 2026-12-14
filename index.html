@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Recordatorios</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Pantalla de acceso -->
+  <main id="auth-view" class="auth hidden">
+    <div class="card auth-card">
+      <h1>Recordatorios</h1>
+      <p class="muted">Tus pagos y pendientes, en un solo lugar.</p>
+      <form id="auth-form">
+        <label>Correo
+          <input type="email" id="auth-email" required autocomplete="email" />
+        </label>
+        <label>Contraseña
+          <input type="password" id="auth-password" required minlength="6" autocomplete="current-password" />
+        </label>
+        <button type="submit" class="btn primary" id="auth-submit">Entrar</button>
+        <p class="error" id="auth-error"></p>
+      </form>
+      <p class="muted small">
+        <span id="auth-toggle-text">¿No tienes cuenta?</span>
+        <button type="button" class="link" id="auth-toggle">Crear cuenta</button>
+      </p>
+    </div>
+  </main>
+
+  <!-- App -->
+  <div id="app-view" class="hidden">
+    <header class="topbar">
+      <h1>Recordatorios</h1>
+      <div class="topbar-actions">
+        <button class="btn" id="notify-btn" title="Avisarme en este navegador">🔔 Avisos</button>
+        <button class="btn" id="logout-btn">Salir</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="summary">
+        <div class="stat"><span class="stat-label">Vencidos</span><span class="stat-value" id="stat-overdue">0</span></div>
+        <div class="stat"><span class="stat-label">Próximos 7 días</span><span class="stat-value" id="stat-soon">0</span></div>
+        <div class="stat"><span class="stat-label">Por pagar este mes</span><span class="stat-value" id="stat-month">$0</span></div>
+      </section>
+
+      <div class="toolbar">
+        <button class="btn primary" id="new-btn">+ Nuevo recordatorio</button>
+      </div>
+
+      <p class="error" id="app-error"></p>
+      <div id="lists"></div>
+    </main>
+  </div>
+
+  <!-- Formulario crear / editar -->
+  <dialog id="reminder-dialog">
+    <form id="reminder-form" method="dialog" class="card">
+      <h2 id="dialog-title">Nuevo recordatorio</h2>
+      <label>¿Qué hay que hacer?
+        <input type="text" id="f-title" required maxlength="120" placeholder="Pagar la renta" />
+      </label>
+      <div class="row">
+        <label>Fecha límite
+          <input type="date" id="f-due" required />
+        </label>
+        <label>Monto (opcional)
+          <input type="number" id="f-amount" min="0" step="0.01" placeholder="0.00" />
+        </label>
+      </div>
+      <div class="row">
+        <label>Se repite
+          <select id="f-recurrence">
+            <option value="none">No se repite</option>
+            <option value="weekly">Cada semana</option>
+            <option value="monthly">Cada mes</option>
+            <option value="yearly">Cada año</option>
+          </select>
+        </label>
+        <label>Categoría
+          <input type="text" id="f-category" list="categories" placeholder="Servicios" />
+          <datalist id="categories">
+            <option value="Renta"></option>
+            <option value="Servicios"></option>
+            <option value="Suscripciones"></option>
+            <option value="Tarjetas"></option>
+            <option value="Seguros"></option>
+            <option value="Otros"></option>
+          </datalist>
+        </label>
+      </div>
+      <label>Notas
+        <textarea id="f-notes" rows="2" placeholder="Número de cuenta, referencia, etc."></textarea>
+      </label>
+      <p class="error" id="form-error"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn danger hidden" id="delete-btn">Eliminar</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn" id="cancel-btn">Cancelar</button>
+        <button type="submit" class="btn primary" id="save-btn">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

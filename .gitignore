@@ -1,0 +1,10 @@
+# Claves de Supabase (no subir)
+config.js
+.env
+.env.*
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+.vscode/
+node_modules/

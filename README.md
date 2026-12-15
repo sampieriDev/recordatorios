@@ -21,12 +21,21 @@ No necesita instalar nada ni compilar: son archivos HTML, CSS y JS.
    ```
    o `python -m http.server 8000`, y abre la dirección que te muestre.
 
-## Publicarla en internet (opcional)
-Sube la carpeta a Netlify, Vercel, Cloudflare Pages o GitHub Pages (es un sitio estático). Como `config.js` no está en el repositorio, tendrás que agregarlo en el despliegue (por ejemplo, subiendo la carpeta a mano o generándolo en el build). Ten en cuenta que la anon key siempre queda visible en el navegador de quien use la app; es normal y está pensada para eso, la protección real son las políticas RLS de `schema.sql`.
-Después, en Supabase *Authentication > URL Configuration*, pon la URL de tu sitio como *Site URL* para que los correos de confirmación apunten ahí.
+## Publicarla en Vercel
+Las keys no están en el repositorio; Vercel genera `config.js` al publicar usando variables de entorno.
+1. En Vercel, abre tu proyecto > *Settings > Environment Variables* y agrega:
+   - `SUPABASE_URL` = tu Project URL (ej. `https://xxxx.supabase.co`)
+   - `SUPABASE_ANON_KEY` = tu anon / publishable key
+   Márcalas para *Production*, *Preview* y *Development*.
+2. Sube los cambios a GitHub (`git push`); Vercel vuelve a publicar solo. Si ya estaban subidos, ve a *Deployments*, abre el último y elige *Redeploy*.
+3. En Supabase, *Authentication > URL Configuration*, pon la URL de Vercel como *Site URL* para que los correos de confirmación apunten ahí.
+
+`vercel.json` le dice a Vercel que corra `node build.mjs` y publique la carpeta `dist/`.
+La anon key siempre queda visible en el navegador de quien use la app; es normal, la protección real son las políticas RLS de `schema.sql`.
 
 ## Archivos
 - `index.html`, `styles.css`, `app.js`: la app.
 - `config.example.js`: plantilla de configuración. Tu `config.js` real queda fuera del repositorio.
-- `.gitignore`: evita subir `config.js`.
+- `.gitignore`: evita subir `config.js` y `dist/`.
+- `build.mjs` y `vercel.json`: generan `config.js` en Vercel a partir de variables de entorno.
 - `schema.sql`: tabla `reminders` con seguridad por usuario (RLS).
